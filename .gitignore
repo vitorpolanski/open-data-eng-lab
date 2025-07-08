@@ -1,0 +1,14 @@
+# Ignorar pasta de credenciais
+secret/
+
+# Cache do Python
+dags/__pycache__/
+*.pyc
+
+# Arquivos de saída
+*.csv
+*.log
+
+# Virtualenvs
+venv/
+.env/
