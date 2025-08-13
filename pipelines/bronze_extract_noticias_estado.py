@@ -4,10 +4,20 @@ import pandas as pd
 import time
 from datetime import datetime
 import os
-# import gspread
-# from oauth2client.service_account import ServiceAccountCredentials
+import glob
 
-def bronze_etl(data_extracao, site):
+def run_bronze_etl(data_extracao, site):
+    pasta_bronze = "../data/extract"
+    padrao_arquivos = os.path.join(pasta_bronze, "noticias_gov_*.parquet")
+
+    arquivos_para_remover = glob.glob(padrao_arquivos)
+    for arquivo in arquivos_para_remover:
+        try:
+            os.remove(arquivo)
+            print(f"Removido: {arquivo}")
+        except Exception as e:
+            print(f"Erro ao remover {arquivo}: {e}")
+    
     # Configurações
     source = site #"https://paraiba.pb.gov.br/noticias"
     dados = []
@@ -23,7 +33,7 @@ def bronze_etl(data_extracao, site):
     paginas_falhas = []
     df = []
     while True:
-        url = f"https://paraiba.pb.gov.br/noticias?b_start:int={start}"
+        url = f"{site}?b_start:int={start}"
         print(f"\n🔍 Acessando: {url}")
 
         # --- Tentativas de requisição HTTP com tolerância a falhas ---
@@ -79,7 +89,7 @@ def bronze_etl(data_extracao, site):
             if data:
                 try:
                     data_noticia = datetime.strptime(data, "%d/%m/%Y")
-                    if data_noticia < data_limite:
+                    if data_noticia < data_limite_dt:
                         print(f"🛑 Notícia de {data_noticia.strftime('%d/%m/%Y')} anterior ao limite. Parando a extração.")
                         parar = True
                         break
@@ -112,7 +122,7 @@ def bronze_etl(data_extracao, site):
     for url in paginas_falhas:
         print(f"   - {url}")
 
-    output_path = f"data/extract/noticias_{data_formatada}.parquet"
+    output_path = f"../data/extract/noticias_gov_{data_formatada}.parquet"
 
     # Se o arquivo já existir, remove
     if os.path.exists(output_path):

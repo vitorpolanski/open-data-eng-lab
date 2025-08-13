@@ -1,4 +1,4 @@
-# Ignorar pasta de credenciais e testes
+# Ignorar pasta de credenciais, logs e testes
 secret/
 test/
 logs/

@@ -2,11 +2,11 @@ import pandas as pd
 from datetime import datetime
 import os
 
-def silver_etl(data_extracao):
+def run_silver_etl(data_extracao):
     data_formatada = datetime.strptime(data_extracao, "%Y-%m-%d").strftime("%Y%m%d")
 
-    bronze_path = f"data/extract/noticias_{data_formatada}.parquet"
-    silver_path = f"data/silver/noticias_gov_silver.parquet"
+    bronze_path = f"../data/extract/noticias_gov_{data_formatada}.parquet"
+    silver_path = f"../data/transform/noticias_gov_silver.parquet"
     os.makedirs(os.path.dirname(silver_path), exist_ok=True)
 
     # Lê dados bronze

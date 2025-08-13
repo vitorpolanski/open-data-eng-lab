@@ -116,6 +116,7 @@ services:
     restart: always
 
   airflow-apiserver:
+    build: .
     <<: *airflow-common
     command: api-server
     ports:
@@ -133,6 +134,7 @@ services:
         condition: service_completed_successfully
 
   airflow-scheduler:
+    build: .
     <<: *airflow-common
     command: scheduler
     healthcheck:
@@ -187,10 +189,10 @@ services:
       AIRFLOW_SMTP_SMTP_HOST: smtp.gmail.com
       AIRFLOW_SMTP_SMTP_STARTTLS: "True"
       AIRFLOW_SMTP_SMTP_SSL: "False"
-      AIRFLOW_SMTP_SMTP_USER: vitorpolanski17@gmail.com
-      AIRFLOW_SMTP_SMTP_PASSWORD: rgxmjpnydnxkfpjl
+      AIRFLOW_SMTP_SMTP_USER: ${AIRFLOW_SMTP_SMTP_USER}
+      AIRFLOW_SMTP_SMTP_PASSWORD: ${AIRFLOW_SMTP_SMTP_PASSWORD}
       AIRFLOW_SMTP_SMTP_PORT: "587"
-      AIRFLOW_SMTP_SMTP_MAIL_FROM: vitorpolanski17@gmail.com
+      AIRFLOW_SMTP_SMTP_MAIL_FROM: ${AIRFLOW_SMTP_SMTP_MAIL_FROM}
     restart: always
     depends_on:
       <<: *airflow-common-depends-on

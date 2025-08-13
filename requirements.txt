@@ -1,0 +1,15 @@
+# Requisições HTTP
+requests
+
+# Parser HTML
+beautifulsoup4
+
+# Dados
+pandas
+
+# Formato Parquet
+pyarrow
+
+# Integração com Google Sheets
+gspread
+oauth2client
