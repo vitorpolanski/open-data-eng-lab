@@ -1,7 +1,7 @@
 # Ignorar pasta de credenciais, logs e testes
-secret/
 test/
 logs/
+secrets/
 
 # Cache do Python
 dags/__pycache__/

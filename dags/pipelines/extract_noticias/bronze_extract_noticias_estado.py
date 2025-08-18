@@ -7,7 +7,7 @@ import os
 import glob
 
 def run_bronze_etl(data_extracao, site):
-    pasta_bronze = "../data/extract"
+    pasta_bronze = "../../data/extract"
     padrao_arquivos = os.path.join(pasta_bronze, "noticias_gov_*.parquet")
 
     arquivos_para_remover = glob.glob(padrao_arquivos)

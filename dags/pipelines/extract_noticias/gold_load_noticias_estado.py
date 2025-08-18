@@ -5,7 +5,7 @@ import os
 
 def run_gold_etl():
     # Caminho do arquivo silver acumulado
-    silver_path = "../data/transform/noticias_gov_silver.parquet"
+    silver_path = "../../data/transform/noticias_gov_silver.parquet"
     
     if not os.path.exists(silver_path):
         raise FileNotFoundError(f"Arquivo silver não encontrado: {silver_path}")
