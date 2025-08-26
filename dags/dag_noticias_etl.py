@@ -21,7 +21,7 @@ with DAG(
     dag_id='dag_noticias_etl',
     default_args=default_args,
     description='Extração de notícias de portais oficiais do estado da Paraíba',
-    schedule_interval='@daily',  # ou defina um cron personalizado
+    schedule='@daily',  # ou defina um cron personalizado
     catchup=False
 ) as dag:
 

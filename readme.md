@@ -1,7 +1,7 @@
 
 ---
 
-# 📊 Data Engineering Open Source
+# 📊 Open Data Engineering Lab 🎲 
 
 Este repositório é um **laboratório de projetos open source de Engenharia de Dados**, desenvolvido para estudos, testes e construção de portfólio.
 A ideia é reunir diferentes pipelines e soluções utilizando ferramentas amplamente adotadas na área, como **Apache Airflow, Docker, PySpark, APIs e bancos de dados**.
@@ -76,7 +76,7 @@ Senha: `airflow`
 ## 📌 Projetos incluídos
 
 * **📑 Projeto Notícias** → Pipeline que extrai notícias do site oficial do governo da Paraíba.
-* **🛒 Projeto E-commerce (Olist)** → Pipeline de análise de comportamento de clientes usando dataset público.
+<!-- * **🛒 Projeto E-commerce (Olist)** → Pipeline de análise de comportamento de clientes usando dataset público. -->
 * *(em construção… novos projetos virão em breve!)*
 
 ---
@@ -90,6 +90,6 @@ Sugestões e melhorias são bem-vindas via **Pull Requests** ou **Issues**.
 
 ## 👨‍💻 Autor
 
-**Seu Nome** – [LinkedIn](https://www.linkedin.com/in/vitorpolanski/) | [GitHub](https://github.com/vitorpolanski)
+**Vitor Polanski** – [LinkedIn](https://www.linkedin.com/in/vitorpolanski/) | [GitHub](https://github.com/vitorpolanski)
 
 ---

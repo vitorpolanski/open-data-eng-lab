@@ -16,7 +16,7 @@ def run_gold_etl():
     # Conecta ao Google Sheets
     scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
     credenciais = ServiceAccountCredentials.from_json_keyfile_name(
-        "../secrets/tb-noticias-864328cd6c32.json",
+        "../secrets/tb-noticias-319faf9763e0.json",
         scope
     )
     client = gspread.authorize(credenciais)
